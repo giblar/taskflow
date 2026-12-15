@@ -1,0 +1,289 @@
+@import 'tailwindcss';
+
+:root {
+    /* Color Palette — Soft Neobrutalism */
+    --bg-base: #FEF9EF;
+    --bg-panel: #FFFFFF;
+    --bg-muted: #F4EFE4;
+    --ink: #111111;
+    --ink-muted: #5A5A5A;
+    --accent: #FF5C00;
+    --accent-soft: #FFE4D1;
+    --success: #22C55E;
+    --success-soft: #DCFCE7;
+    --warning: #FACC15;
+    --danger: #EF4444;
+    --info: #3B82F6;
+    --purple: #A855F7;
+
+    /* Borders & Hard Shadows */
+    --border-w: 2px;
+    --shadow-sm: 2px 2px 0 var(--ink);
+    --shadow-md: 4px 4px 0 var(--ink);
+    --shadow-lg: 6px 6px 0 var(--ink);
+    --shadow-xl: 8px 8px 0 var(--ink);
+
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-pill: 999px;
+
+    /* Global Motion Tokens (AGENTS.md §2.4) */
+    --dur-instant: 80ms;
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+    --dur-slow: 320ms;
+    --ease-out: cubic-bezier(0.2, 0, 0, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-snap: cubic-bezier(0.4, 0, 1, 1);
+
+    /* Typography */
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html, body {
+    background-color: var(--bg-base);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+/* 1. Pressable Button Motion */
+.brutal-btn {
+    border: var(--border-w) solid var(--ink);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    transition:
+        transform var(--dur-base) var(--ease-spring),
+        box-shadow var(--dur-base) var(--ease-spring),
+        background-color var(--dur-fast) var(--ease-out);
+}
+.brutal-btn:hover:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: var(--shadow-sm);
+    transition:
+        transform var(--dur-fast) var(--ease-out),
+        box-shadow var(--dur-fast) var(--ease-out);
+}
+.brutal-btn:active:not(:disabled) {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--ink);
+    transition:
+        transform var(--dur-instant) var(--ease-out),
+        box-shadow var(--dur-instant) var(--ease-out);
+}
+.brutal-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* 2. Brutal Card Hover Lift */
+.brutal-card {
+    background-color: var(--bg-panel);
+    border: var(--border-w) solid var(--ink);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+.brutal-card-interactive {
+    transition:
+        transform var(--dur-fast) var(--ease-out),
+        box-shadow var(--dur-fast) var(--ease-out);
+}
+.brutal-card-interactive:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* 3. Drag States */
+.brutal-card-dragging {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-xl);
+    cursor: grabbing;
+}
+.brutal-drop-target {
+    border: 2px dashed var(--accent) !important;
+    background-color: var(--accent-soft) !important;
+    transition:
+        background-color var(--dur-fast) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-out);
+}
+
+/* 4. Checkbox Bounce & Stroke */
+@keyframes brutal-check-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+.brutal-check-pop {
+    animation: brutal-check-pop 160ms var(--ease-spring);
+}
+
+/* 5. Input Focus & Error Shake */
+.brutal-input {
+    border: var(--border-w) solid var(--ink);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-panel);
+    transition:
+        box-shadow var(--dur-fast) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-out);
+}
+.brutal-input:focus {
+    outline: none;
+    box-shadow: 3px 3px 0 var(--ink);
+}
+.brutal-input-error {
+    border-color: var(--danger);
+    animation: brutal-shake var(--dur-base) var(--ease-out);
+}
+@keyframes brutal-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-3px); }
+    40% { transform: translateX(3px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+}
+
+/* 6. Modal / Drawer Open */
+@keyframes brutal-backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes brutal-modal-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.brutal-backdrop {
+    animation: brutal-backdrop-in 160ms var(--ease-out) forwards;
+}
+.brutal-modal-panel {
+    animation: brutal-modal-in var(--dur-base) var(--ease-out) forwards;
+}
+
+/* 7. Toast Enter & Progress Shrink */
+@keyframes brutal-toast-in {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes brutal-progress-shrink {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+.brutal-toast-enter {
+    animation: brutal-toast-in 240ms var(--ease-spring) forwards;
+}
+.brutal-toast-progress {
+    transform-origin: left center;
+    animation: brutal-progress-shrink 4000ms linear forwards;
+}
+
+/* 9. Page Route Transition */
+@keyframes brutal-page-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.brutal-page-enter {
+    animation: brutal-page-in var(--dur-base) var(--ease-out) forwards;
+}
+
+/* 10. Neobrutalist Shimmer Skeleton */
+@keyframes brutal-shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+.brutal-skeleton {
+    border: var(--border-w) solid var(--ink);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-muted);
+    background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 12px,
+        rgba(17, 17, 17, 0.06) 12px,
+        rgba(17, 17, 17, 0.06) 24px
+    );
+    background-size: 200% 100%;
+    animation: brutal-shimmer 1.2s linear infinite;
+}
+
+/* 11. Notification Bell Wiggle & Badge Pop */
+@keyframes brutal-bell-wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(8deg); }
+    50% { transform: rotate(-8deg); }
+    75% { transform: rotate(5deg); }
+}
+.brutal-bell-wiggle {
+    animation: brutal-bell-wiggle 300ms var(--ease-out);
+}
+@keyframes brutal-badge-pop {
+    from { transform: scale(0.5); }
+    to { transform: scale(1); }
+}
+.brutal-badge-pop {
+    animation: brutal-badge-pop var(--dur-base) var(--ease-spring);
+}
+
+/* 12. Command Palette Open & Item Stagger */
+@keyframes brutal-cmd-in {
+    from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.brutal-cmd-panel {
+    animation: brutal-cmd-in 160ms var(--ease-out) forwards;
+}
+
+/* 13. Task Done Flash */
+@keyframes brutal-done-flash {
+    0% { background-color: var(--success-soft); }
+    100% { background-color: var(--bg-panel); }
+}
+.brutal-done-flash {
+    animation: brutal-done-flash 240ms var(--ease-spring);
+}
+
+/* 14. Inline Error Slide */
+@keyframes brutal-error-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.brutal-error-text {
+    animation: brutal-error-in var(--dur-fast) var(--ease-out);
+}
+
+/* 15. Empty State Entrance & Idle Micro-Float */
+@keyframes brutal-empty-in {
+    from { opacity: 0; transform: rotate(-2deg); }
+    to { opacity: 1; transform: rotate(0deg); }
+}
+.brutal-empty-in {
+    animation: brutal-empty-in 240ms var(--ease-out) forwards;
+}
+@keyframes brutal-idle-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-2px); }
+}
+.brutal-idle-float {
+    animation: brutal-idle-float 2s ease-in-out infinite;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transform: none !important;
+    }
+}
