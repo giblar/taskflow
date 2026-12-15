@@ -27,7 +27,7 @@ export default function TaskCard({
         transition,
         isDragging,
     } = useSortable({
-        id: `card-${card.id}`,
+        id: isOverlay ? `overlay-card-${card.id}` : `card-${card.id}`,
         data: { type: 'card', card },
         disabled: disabled || isOverlay,
     });
@@ -35,8 +35,8 @@ export default function TaskCard({
     const style = isOverlay
         ? { transform: 'scale(1.03) rotate(1.2deg)' }
         : {
-              transform: CSS.Transform.toString(transform),
-              transition: transition || 'transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+              transform: CSS.Translate.toString(transform),
+              transition: transition || undefined,
           };
 
     if (isDragging && !isOverlay) {

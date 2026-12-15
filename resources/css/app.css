@@ -191,10 +191,10 @@ h1, h2, h3, .font-display {
 /* 9. Page Route Transition */
 @keyframes brutal-page-in {
     from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+    to { opacity: 1; transform: none; }
 }
 .brutal-page-enter {
-    animation: brutal-page-in var(--dur-base) var(--ease-out) forwards;
+    animation: brutal-page-in var(--dur-base) var(--ease-out);
 }
 
 /* 10. Neobrutalist Shimmer Skeleton */

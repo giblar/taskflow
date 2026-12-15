@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Head, router, useForm } from '@inertiajs/react';
 import {
     DndContext,
@@ -388,13 +389,22 @@ export default function Show({
                     </SortableContext>
                 </div>
 
-                <DragOverlay>
-                    {activeDrag?.type === 'card' ? (
-                        <div className="w-[276px]">
-                            <TaskCard card={activeDrag.card} isOverlay />
-                        </div>
-                    ) : null}
-                </DragOverlay>
+                {typeof document !== 'undefined' &&
+                    createPortal(
+                        <DragOverlay
+                            dropAnimation={{
+                                duration: 320,
+                                easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+                            }}
+                        >
+                            {activeDrag?.type === 'card' ? (
+                                <div className="w-[276px]">
+                                    <TaskCard card={activeDrag.card} isOverlay />
+                                </div>
+                            ) : null}
+                        </DragOverlay>,
+                        document.body
+                    )}
             </DndContext>
 
             {/* Card Detail Modal */}
